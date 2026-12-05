@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect | Smart Doubt Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-intro">
+      <div class="brand brand-light"><span class="brand-mark">CC</span><span>CampusConnect</span></div>
+      <div class="intro-copy">
+        <span class="eyebrow">LEARN • CONNECT • GROW</span>
+        <h1>Every question deserves a clear answer.</h1>
+        <p>A smarter campus space to connect students with teachers, solve doubts and make learning collaborative.</p>
+        <div class="intro-points"><span>✓ Subject-based teacher matching</span><span>✓ Track every doubt in one place</span><span>✓ Feedback that improves learning</span></div>
+      </div>
+      <div class="intro-foot">A simple, connected learning experience.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="mobile-brand brand"><span class="brand-mark">CC</span><span>CampusConnect</span></div>
+      <div class="auth-heading"><span class="eyebrow">WELCOME TO YOUR CAMPUS</span><h2>Sign in to continue</h2><p>Choose your portal and enter your account details.</p></div>
+      <div class="portal-switch">
+        <button class="portal-tab active" data-role="student" type="button">Student portal</button>
+        <button class="portal-tab" data-role="teacher" type="button">Teacher portal</button>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <label id="identityLabel" for="identity">Student ID or email</label>
+        <input id="identity" autocomplete="username" placeholder="e.g. STU001" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+        <p id="loginMessage" class="form-message" aria-live="polite"></p>
+      </form>
+      <div class="auth-divider"><span>NEW TO CAMPUSCONNECT?</span></div>
+      <button id="showRegister" class="btn btn-outline btn-full" type="button">Create a teacher account</button>
+      <div class="demo-box"><strong>Demo accounts</strong><span>Student: <b>STU001</b> / <b>student123</b></span><span>Teacher: <b>TEA001</b> / <b>teacher123</b></span></div>
+      <p class="legal-note">Demo application only. LocalStorage authentication is not secure enough for real institutional use.</p>
+    </section>
+  </main>
+  <div class="modal-backdrop hidden" id="registerModal">
+    <div class="modal">
+      <div class="modal-head"><div><span class="eyebrow">TEACHER ONBOARDING</span><h2>Create teacher account</h2></div><button class="icon-btn" id="closeRegister" type="button">✕</button></div>
+      <form id="registerForm" class="form-grid">
+        <label>Teacher name<input name="name" required placeholder="Your full name"></label>
+        <label>Teacher ID<input name="id" required placeholder="e.g. TEA014"></label>
+        <label>Email address<input name="email" type="email" required placeholder="name@college.edu"></label>
+        <label>Password<input name="password" type="password" minlength="6" required placeholder="At least 6 characters"></label>
+        <label>Department<input name="department" required placeholder="e.g. Computer Science"></label>
+        <label>Qualification<input name="qualification" required placeholder="e.g. M.Tech"></label>
+        <label>Experience (optional)<input name="experience" placeholder="e.g. 4 years"></label>
+        <label>Academic level / semester<input name="level" placeholder="e.g. B.Tech, Sem 1–4"></label>
+        <fieldset class="subject-field"><legend>Subjects offered (select one or more)</legend><div id="registerSubjects" class="checkbox-grid"></div><label class="other-subject">Other subject<input name="otherSubject" placeholder="Add another subject"></label></fieldset>
+        <button class="btn btn-primary btn-full form-span" type="submit">Create teacher account</button>
+        <p id="registerMessage" class="form-message form-span"></p>
+      </form>
+    </div>
+  </div>
+  <script src="js/data.js"></script><script src="js/auth.js"></script>
+</body></html>
